@@ -82,7 +82,9 @@ function clavesDeProducto(ref: string, equipos: GrupoEquipo[]): string[] {
 const inputClass =
   "rounded-md border border-outline-variant bg-surface-container-lowest px-2 py-1.5 text-body-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20";
 
-export default function DistribucionView({ rows, mesActual }: { rows: Distribucion[]; mesActual: string }) {
+export default function DistribucionView({ rows: todas, mesActual }: { rows: Distribucion[]; mesActual: string }) {
+  // Clients left at 0 are not an adjustment worth listing: only those with a quantity show up.
+  const rows = useMemo(() => todas.filter((r) => r.cantidad > 0), [todas]);
   const [search, setSearch] = useState("");
   const [verVencidas, setVerVencidas] = useState(false);
   // Which month is shown: this one when it has distributions, otherwise all of them.
